@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "STACK Captcha Solver",
+  "short_name": "STACK",
+  "version": "1.4.2",
+  "description": "Solves PopularCaptcha image challenges and FunCaptcha games in Chrome with your STACK API key.",
+  "minimum_chrome_version": "120",
+  "homepage_url": "https://stackrecog.com",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "STACK",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "alarms",
+    "userScripts"
+  ],
+  "host_permissions": [
+    "https://stackrecog.com/*",
+    "https://*.hcaptcha.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*.arkoselabs.com/*",
+    "https://*.funcaptcha.com/*",
+    "https://arkoselabs.roblox.com/*"
+  ]
+}

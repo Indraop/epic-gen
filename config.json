@@ -1,0 +1,15 @@
+{
+  "features": {
+    "only_create_account": false,
+    "fast_mode": true,
+    "otp_poll": 1.0,
+    "promo_poll": 6,
+
+    "_only_create_account": "true = create the account, claim Nitro, and stop there instead of waiting for the Discord promo mail. The mailbox line is written to output/available_promo.txt; pull the links later with `python puller.py`.",
+    "_fast_mode": "true = the next account's captcha starts the moment this one's is solved; the rest of the flow (email verify, claim, promo) finishes in the background.",
+    "_otp_poll": "seconds between inbox checks while waiting for the Epic verification code.",
+    "_promo_poll": "seconds between inbox checks while waiting for the Discord Nitro promo link."
+  },
+
+  "use_proxy": true
+}

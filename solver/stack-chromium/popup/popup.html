@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>STACK</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top reveal">
+      <a class="brand" href="https://stackrecog.com/" target="_blank" rel="noopener">
+        <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path class="mark-a" d="M0 0h16v4H0z"/>
+          <path class="mark-i" d="M0 4h4v2h12v10H0v-4h12v-2H0z"/>
+        </svg>
+        <span class="word">STACK</span>
+      </a>
+      <span class="pill" id="pill" data-tone="idle"><span class="dot"></span><span id="pillText">Checking</span></span>
+    </header>
+
+    <section class="card reveal" aria-labelledby="serviceTitle">
+      <div class="row">
+        <div>
+          <div class="title" id="serviceTitle">PopularCaptcha</div>
+          <div class="sub">Image challenges on any site you visit</div>
+        </div>
+        <label class="switch" title="Enable PopularCaptcha solving">
+          <input type="checkbox" id="enabled" aria-labelledby="serviceTitle">
+          <span class="track"><span class="knob"></span></span>
+        </label>
+      </div>
+      <div class="checks">
+        <div class="check" id="ckKey"><span class="k">API key</span><span class="v">Checking</span></div>
+        <div class="check" id="ckCredit"><span class="k">Credit</span><span class="v">Checking</span></div>
+        <div class="check" id="ckService"><span class="k">Service</span><span class="v">Checking</span></div>
+        <div class="check" id="ckUpdate"><span class="k">Updates</span><span class="v">Checking</span><button type="button" class="link v-act" id="updateBtn" hidden></button></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </section>
+
+    <section class="card reveal">
+      <div class="card-head">
+        <label for="key" id="acctLabel">API key</label>
+        <a href="https://stackrecog.com/dashboard/api" target="_blank" rel="noopener" id="getKey">Get your key</a>
+        <button type="button" class="link" id="refresh" hidden>Refresh</button>
+      </div>
+      <div class="keyline" id="keyView" hidden>
+        <code id="keyMasked"></code>
+        <span class="keybtns">
+          <button type="button" class="ghost" id="changeKey">Change</button>
+          <button type="button" class="ghost quiet" id="removeKey">Remove</button>
+        </span>
+      </div>
+      <form id="keyForm" autocomplete="off">
+        <div class="field">
+          <input id="key" type="password" spellcheck="false" autocomplete="off" placeholder="stk_" aria-describedby="formError">
+          <button type="button" class="inset" id="showKey">Show</button>
+        </div>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary" id="saveKey">Save and verify</button>
+          <button type="button" class="ghost" id="cancelKey" hidden>Cancel</button>
+        </div>
+      </form>
+      <div class="account" id="accountCard" hidden>
+        <dl class="grid">
+          <div><dt>Balance</dt><dd class="num" id="balance">0</dd></div>
+          <div><dt>Free solves</dt><dd class="num" id="free">0</dd></div>
+          <div><dt>Plan</dt><dd id="plan">None</dd></div>
+          <div><dt>Threads</dt><dd class="num" id="threads">0</dd></div>
+        </dl>
+        <div class="meter" id="planMeter" hidden>
+          <div class="meter-track"><span id="planBar"></span></div>
+          <div class="meter-text" id="planText"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reveal">
+      <div class="card-head"><span>Behaviour</span></div>
+      <div class="row opt">
+        <div>
+          <div class="title small" id="gameTitle" title="Arrow puzzles and grids: answered with your key; games STACK declines are left to you">FunCaptcha</div>
+          <div class="sub" id="gameSub" hidden></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="gameEnabled" aria-labelledby="gameTitle"><span class="track"><span class="knob"></span></span></label>
+      </div>
+      <div class="row opt">
+        <div>
+          <div class="title small" title="When a widget scrolls into view">Open the checkbox</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="autoOpen" aria-label="Open the checkbox"><span class="track"><span class="knob"></span></span></label>
+      </div>
+      <div class="row opt">
+        <div>
+          <div class="title small" title="Answer and submit them for you">Solve challenges</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="autoSolve" aria-label="Solve challenges"><span class="track"><span class="knob"></span></span></label>
+      </div>
+    </section>
+
+    <footer class="foot reveal">
+      <span class="today"><span class="num" id="solvedToday">0</span> solved today<span id="lastSolve"></span></span>
+      <span class="links">
+        <a href="https://stackrecog.com/dashboard" target="_blank" rel="noopener">Dashboard</a>
+        <a href="https://stackrecog.com/docs" target="_blank" rel="noopener">Docs</a>
+        <span class="ver" id="version"></span>
+      </span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+input/mails.txt
+input/proxies.txt
+output/
+nonecapkeys.txt
+mails.json
+solver/config.json
+solver/stack_config.json
